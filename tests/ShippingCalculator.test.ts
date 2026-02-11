@@ -106,4 +106,27 @@ describe('ShippingCalculator', () => {
       expect(output.label).toEqual(expectedLabel)
     })
   })
+
+  describe('Tier Eco', () => {
+    const TIER = 'ECO'
+    const inputDistance= 100
+    const inputZone = ''
+
+    it('should calculate shipping', () => {
+      const inputWeight = 10
+      const expectedDays = 14
+      const expectedCost = inputWeight * 2
+      const expectedLabel = `SHP-ECO-${Date.now()}`
+      const output = shippingManager.calculate(TIER, inputWeight, inputDistance, inputZone)
+
+      expect(output.totalCost).toBe(expectedCost)
+      expect(output.estimatedDays).toBe(expectedDays)
+      expect(output.label).toEqual(expectedLabel)
+    })
+
+    it('should throw when weight is bigger than 20', () => {
+      const inputWeight = 21
+      expect(() => shippingManager.calculate(TIER, inputWeight, inputDistance, inputZone)).toThrow('Eco tier cannot handle heavy loads')
+    })
+  })
 })
