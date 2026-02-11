@@ -129,4 +129,21 @@ describe('ShippingCalculator', () => {
       expect(() => shippingManager.calculate(TIER, inputWeight, inputDistance, inputZone)).toThrow('Eco tier cannot handle heavy loads')
     })
   })
+
+  describe('No tier', () => {
+    const inputDistance = 100
+    const inputWeight = 100
+    const inputZone = 'UNKNOWN'
+
+    it('should throw when a invalid tier is send', () => {
+      const inputTier = 'SUPER'
+      expect(() => shippingManager.calculate(inputTier, inputWeight, inputDistance, inputZone)).toThrow('Unknown shipping tier')
+
+    })
+
+    it('should throw when no tier is send', () => {
+      const emptyInputTier = ''
+      expect(() => shippingManager.calculate(emptyInputTier, inputWeight, inputDistance, inputZone)).toThrow('Unknown shipping tier')
+    })
+  })
 })
