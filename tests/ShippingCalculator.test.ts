@@ -1,15 +1,22 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ShippingManager } from '../src/ShippingManager.ts'
 
 describe('ShippingCalculator', () => {
   let shippingManager: ShippingManager
 
-  beforeEach(() => {
-    shippingManager = new ShippingManager()
-    vi.useFakeTimers({ now: Date.now() })
+  beforeAll(() => {
+    vi.useFakeTimers({ now: Date.now()})
   })
 
-  describe('Tier express', () => {
+  beforeEach(() => {
+    shippingManager = new ShippingManager()
+  })
+
+  afterAll(() => {
+    vi.useRealTimers()
+  })
+
+  describe('Tier Express', () => {
     const TIER = 'EXPRESS'
     const REMOTE_TAX = 50
     const NORMAL_TAX = 20
@@ -19,6 +26,7 @@ describe('ShippingCalculator', () => {
     const inputNormalZone = ''
     const inputNormalDistance = 100
     const inputGreaterDistance = 5001
+
 
     it('should calculate shipping for small distance', () => {
       const expectedCost = inputWeight * WEIGHT_TAX + NORMAL_TAX
@@ -62,6 +70,39 @@ describe('ShippingCalculator', () => {
 
       expect(output.estimatedDays).toBe(expectedDays)
       expect(output.totalCost).toBe(expectedCost)
+      expect(output.label).toEqual(expectedLabel)
+    })
+  })
+
+  describe('Tier Standard', () => {
+    const TIER = 'STANDARD'
+    const WEIGHT_TAX = 5
+    const WEIGHT_CONSTANT_TAX = 10
+    const WEIGHT_INTERNATIONAL_TAX = 30
+    const inputDistance = 0
+    const inputWeight = 100
+
+    it('should calculate a normal shipping', () => {
+      const inputZone = ''
+      const expectedDays = 3
+      const expectedCost = inputWeight * WEIGHT_TAX + WEIGHT_CONSTANT_TAX
+      const expectedLabel = `SHP-STANDARD-${Date.now()}`
+      const output = shippingManager.calculate(TIER, inputWeight, inputDistance, inputZone)
+
+      expect(output.totalCost).toBe(expectedCost)
+      expect(output.estimatedDays).toBe(expectedDays)
+      expect(output.label).toEqual(expectedLabel)
+    })
+
+    it('should calculate an international shipping', () => {
+      const inputZone = 'INTERNATIONAL'
+      const expectedDays = 7
+      const expectedCost = inputWeight * WEIGHT_TAX + WEIGHT_CONSTANT_TAX + WEIGHT_INTERNATIONAL_TAX
+      const expectedLabel = `SHP-STANDARD-${Date.now()}`
+      const output = shippingManager.calculate(TIER, inputWeight, inputDistance, inputZone)
+
+      expect(output.totalCost).toBe(expectedCost)
+      expect(output.estimatedDays).toBe(expectedDays)
       expect(output.label).toEqual(expectedLabel)
     })
   })
