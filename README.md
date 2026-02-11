@@ -9,7 +9,7 @@ The goal of this project is to improve a random code readability and implementat
 ### First goal
 
 - [x] **Achieve 100% coverage**, although 100% coverage does not mean much, the goal here is to validate every possible flow through the code to validate that the refactor is running exactly as code runs now days
-- [ ] Use strategy pattern to choose between shipping options
+- [x] Use strategy pattern to choose between shipping options
 
 ## Coverage
 
