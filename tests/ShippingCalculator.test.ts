@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ShippingManager } from '../src/ShippingManager.ts'
+import { ShippingManager } from '../src/modules/Shipping/ShippingManager.ts'
 
 describe('ShippingCalculator', () => {
   let shippingManager: ShippingManager

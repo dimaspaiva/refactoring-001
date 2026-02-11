@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { StandardShipping } from '../src/ShippingCalculator.standard.ts'
+import { StandardShipping } from '../src/modules/Shipping/ShippingCalculator.standard.ts'
 
 describe('Standard shipping calculator', () => {
   let standardShipping: StandardShipping

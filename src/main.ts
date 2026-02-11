@@ -1,4 +1,4 @@
-import { ShippingManager } from "./ShippingManager.ts";
+import { ShippingManager } from "./modules/Shipping/ShippingManager.ts";
 
 function main() {
   const shippingManager = new ShippingManager()

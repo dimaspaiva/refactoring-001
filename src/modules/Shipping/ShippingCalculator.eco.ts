@@ -1,5 +1,5 @@
-import { ShippingData } from "./types/Shipping.types.ts";
-import { ShippingCalculator } from "./types/ShippingCalculator.interface.ts";
+import { ShippingData } from "../../types/Shipping.types.ts";
+import { ShippingCalculator } from "../../types/ShippingCalculator.interface.ts";
 
 export class EcoShipping implements ShippingCalculator {
   private readonly WEIGHT_TAX = 2

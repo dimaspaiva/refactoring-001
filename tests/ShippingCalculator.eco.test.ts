@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { EcoShipping } from '../src/ShippingCalculator.eco.ts'
+import { EcoShipping } from '../src/modules/Shipping/ShippingCalculator.eco.ts'
 
 describe('Standard shipping calculator', () => {
   let ecoShipping: EcoShipping
