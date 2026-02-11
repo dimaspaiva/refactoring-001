@@ -4,7 +4,11 @@ This repo is a testing to improve refactoring skills and practice some design pa
 
 ## Goals
 
-The goal of this one is to improve a random code readability and implementation, also try some random features as badging the coverage
+The goal of this project is to improve a random code readability and implementation, also try some random features as badging the coverage
+
+### First goal
+
+- [ ] **Achieve 100% coverage**, although 100% coverage does not mean much, the goal here is to validate every possible flow through the code to validate that the refactor is running exactly as code runs now days
 
 ## Coverage
 
