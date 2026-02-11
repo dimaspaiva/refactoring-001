@@ -1,7 +1,7 @@
 import type { ShippingData } from "../../types/Shipping.types.ts";
 import type { ShippingCalculator } from "../../types/ShippingCalculator.interface.ts";
 
-export class ShippingExpress implements ShippingCalculator {
+export class ExpressShipping implements ShippingCalculator {
   private readonly SMALL_DISTANCE_RANGE = 5000
   private readonly SMALL_DISTANCE_DELIVERY_DAYS = 1
   private readonly BIG_DISTANCE_DELIVERY_DAYS = 2
